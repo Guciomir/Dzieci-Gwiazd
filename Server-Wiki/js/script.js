@@ -62,14 +62,11 @@ tabs.forEach(tab => {
         tab.classList.add("active");
     });
 });
-const spellMenu = document.querySelector(".wiki-spells-menu");
-spellMenu.addEventListener("mouseenter", () => {
-    if (window.matchMedia("(hover: hover)").matches) {
-        spellMenu.open = true;
-    }
-});
-spellMenu.addEventListener("mouseleave", () => {
-    if (!spellMenu.contains(document.activeElement)) {
-        spellMenu.open = false;
-    }
+const spellToggle = document.querySelector(".wiki-spells-toggle");
+const spellPanel = document.getElementById("wiki-spell-options");
+spellToggle.addEventListener("click", () => {
+    const open = spellToggle.getAttribute("aria-expanded") !== "true";
+    spellToggle.setAttribute("aria-expanded", String(open));
+    spellPanel.inert = !open;
+    spellPanel.classList.toggle("is-open", open);
 });

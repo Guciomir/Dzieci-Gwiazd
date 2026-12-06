@@ -386,23 +386,63 @@ main.spells-page {
     }
 }
 
-.wiki-spells-menu summary {
+.wiki-spells-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
     margin: 10px 0;
     padding: 10px;
+    border: 0;
     border-radius: 5px;
+    background: transparent;
     color: #9d73c4;
+    font: inherit;
     font-size: 18px;
+    text-align: left;
     cursor: pointer;
 }
 
-.wiki-spells-menu summary:hover,
-.wiki-spells-menu[open] summary {
+.wiki-spells-toggle::before {
+    content: "";
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 6px solid currentColor;
+    transition: transform 240ms ease;
+}
+
+.wiki-spells-toggle[aria-expanded="true"]::before {
+    transform: rotate(90deg);
+}
+
+.wiki-spells-toggle:hover,
+.wiki-spells-toggle[aria-expanded="true"] {
     background: #444;
 }
 
+.wiki-spells-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 240ms ease, opacity 240ms ease;
+}
+
+.wiki-spells-panel.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
 .wiki-spells-options {
+    min-height: 0;
+    overflow: hidden;
     padding-left: 15px;
     border-left: 1px solid #9d73c4;
     margin-left: 10px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .wiki-spells-panel,
+    .wiki-spells-toggle::before {
+        transition: none;
+    }
+}

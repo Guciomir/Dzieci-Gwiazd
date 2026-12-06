@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gildia Dzieci Gwiazd Wiki</title>
-    <link rel="stylesheet" href="./css/style.css?v=20261206-menu">
+    <link rel="stylesheet" href="./css/style.css?v=20261206-click">
     <link rel="icon" type="image/png" href="./images/logo.png">
 </head>
 <body>
@@ -27,13 +27,15 @@
         </form>
         <nav class="wiki-menu" id="wiki-menu" aria-label="Nawigacja główna" inert>
                 <a href="index.html" aria-current="page">Strona główna</a>
-                <details class="wiki-spells-menu">
-                    <summary>Spelle</summary>
-                    <div class="wiki-spells-options">
+                <div class="wiki-spells-menu">
+                    <button type="button" class="wiki-spells-toggle" aria-expanded="false" aria-controls="wiki-spell-options">Spelle</button>
+                    <div class="wiki-spells-panel" id="wiki-spell-options" inert>
+                        <div class="wiki-spells-options">
                         <a href="pages/new_spells.html">Nowe spelle</a>
                         <a href="pages/changed_spells.html">Zmienione spelle</a>
                     </div>
-                </details>
+                    </div>
+                </div>
                 <a href="pages/changed_feats.html">Featy</a>
                 <a href="pages/races.html">Rasy</a>
                 <a href="pages/classes.html">Klasy</a>
@@ -50,6 +52,6 @@
         <p>© 2077 Dzieci Gwiazd</p>
     </footer>
 
-    <script src="./js/script.js?v=20261206-menu"></script>
+    <script src="./js/script.js?v=20261206-click"></script>
 </body>
 </html>
