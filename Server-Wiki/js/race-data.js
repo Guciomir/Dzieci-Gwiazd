@@ -10,7 +10,7 @@ const raceData = [
                     "Speed. You have a walking speed of 30 feet.",
                     "Age. Aetherborn come into being as adults and live no more than a few years.",
                     "Alignment. As a rule, aetherborn are driven by hedonism and self-interest, making them neutral at best and thoroughly evil at worst. Neutral aetherborn might devote much of their time (and wealth) to parties and social activity, while evil aetherborn are usually involved in the criminal underworld.",
-                    "Size. Aetherborn are about the same size as humans, ranging from 5 to 6 feet tall. They are quite light—only about 100 pounds—and their weight diminishes as they age and more and more of their substance returns to the aethersphere. Your size is Medium.",
+                    "Size. Aetherborn are about the same size as humans, ranging from 5 to 6 feet tall. They are quite light-only about 100 pounds-and their weight diminishes as they age and more and more of their substance returns to the aethersphere. Your size is Medium.",
                     "Languages. You can speak, read, and write Common and two other languages of your choice.",
                     "Darkvision. Thanks to your heritage, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
                     "Menacing. You have proficiency in the Intimidation skill.",
@@ -674,7 +674,7 @@ const raceData = [
                     "Powerful Build. You count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift.",
                     "Shovel Talons. Your wide, powerful claws are perfect for creating tunnels and burrows You have a burrowing speed of 15 feet, but can only use it to tunnel through soft earth, or loose stone.",
                     "Drill Dervish. While burrowing underground, you can shift the ground under a creature's feet, potentially causing it to fall over If you burrow directly under a Large or smaller creature that is standing on the ground, the creature must succeed on a Strength saving throw or be knocked prone The DC for this saving throw equals 8 + your Strength modifier + your proficiency bonus.",
-                    "Tremorsense. Knowing where the next meal— like a juicy, giant earthworm—can be found while underground requires a specific adaptation. You have tremorsense out to a range of 5 feet As an action, you can hone your senses, increasing the range of this sense out to 20 feet until the end of your next turn."
+                    "Tremorsense. Knowing where the next meal- like a juicy, giant earthworm-can be found while underground requires a specific adaptation. You have tremorsense out to a range of 5 feet As an action, you can hone your senses, increasing the range of this sense out to 20 feet until the end of your next turn."
                 ],
                 "source": "Heliana's Guide to Monster Hunting: Part 1"
             }
@@ -1396,7 +1396,7 @@ const raceData = [
         "entries": [
             {
                 "variant": null,
-                "source": "Homebrew — zasady serwera",
+                "source": "Homebrew",
                 "lines": [
                     "Originating from the depths, Shrimples are walking shrimp people. They have developed a strange evolutionary adaptation letting them use their bigger claw to produce a shockwave of pressurised air that they can shoot at both their prey and enemies.",
                     "Ability Score Increase. When determining your character’s ability scores, increase one score by 2 and increase a different score by 1, or increase three different scores by 1. You can’t raise any of your scores above 20.",

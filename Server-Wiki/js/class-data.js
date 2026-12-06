@@ -150,7 +150,7 @@ const classData = [
             {
                 "name": "College of Mercantile",
                 "lines": [
-                    "Bards of the College of Mercantile are well versed in the artistry of cutting deals and enemies alike in order to come out ahead. Talented merchants, smugglers, and tradesmen alike all learn from this college in some form or another, using both silvered words and sharp cunning to inspire their allies and subvert competition. These calculated risk-takers travel the world to make their mark—and their fortune—by navigating treacherous landscapes, economies, and people. With even just a copper to their name, these bards are always worth their weight in gold.",
+                    "Bards of the College of Mercantile are well versed in the artistry of cutting deals and enemies alike in order to come out ahead. Talented merchants, smugglers, and tradesmen alike all learn from this college in some form or another, using both silvered words and sharp cunning to inspire their allies and subvert competition. These calculated risk-takers travel the world to make their mark-and their fortune-by navigating treacherous landscapes, economies, and people. With even just a copper to their name, these bards are always worth their weight in gold.",
                     "",
                     "Coin Flip",
                     "Starting when you join the College of Mercantile at 3rd level, a creature that uses a Bardic Inspiration die from you can choose to forgo rolling the die to flip a coin instead. If it's heads, the creature treats the Bardic Inspiration die as if it rolled its maximum number. If it's tails, the GM takes the Bardic Inspiration die and can use it when another creature of the GM's choice makes an ability check, attack roll, or saving throw instead. The GM can have multiple Bardic Inspiration dice at a time in this way, but can still only add one of them to a roll at a time. When you finish a long rest, the GM loses any of these taken Bardic Inspiration dice. 1-2 heads 3-4 tails",
@@ -485,7 +485,7 @@ const classData = [
                     "Once you use this feature, you can't use it again until you finish a short or long rest.",
                     "",
                     "Tale of Hubris",
-                    "At 6th level, you learn to weave a magical narrative that draws out the fatal arrogance of your foes. When a creature scores a critical hit against you or an ally within 60 feet of you that you can see, you can use your reaction and expend one use of your Bardic Inspiration to target the attacking creature and evoke the story of their downfall. For 1 minute or until the target suffers a critical hit, any weapon attack against the target scores a critical hit on a roll of 18–20.",
+                    "At 6th level, you learn to weave a magical narrative that draws out the fatal arrogance of your foes. When a creature scores a critical hit against you or an ally within 60 feet of you that you can see, you can use your reaction and expend one use of your Bardic Inspiration to target the attacking creature and evoke the story of their downfall. For 1 minute or until the target suffers a critical hit, any weapon attack against the target scores a critical hit on a roll of 18-20.",
                     "",
                     "Impending Misfortune",
                     "Also at 6th level, your words can twist the power of fate to create triumph from the promise of future despair. When you make an attack roll or a saving throw, you can gain a +10 bonus to the roll, but the next attack roll or saving throw you make takes a −10 penalty. If not used, this penalty disappears when you finish a short or long rest.",
@@ -493,7 +493,7 @@ const classData = [
                     "You can't use this feature again until you finish a short or long rest, or until you are reduced to 0 hit points.",
                     "",
                     "Tale of Hubris (14th Level)",
-                    "At 14th level, the critical hit range of this feature increases to 17–20.",
+                    "At 14th level, the critical hit range of this feature increases to 17-20.",
                     "",
                     "Nimbus of Pathos",
                     "Upon reaching 14th level, you can touch a willing creature as an action and empower it with tragic heroism. For 1 minute, the creature is surrounded by mournful music and ghostly singing, granting it the following benefits and drawbacks:",
@@ -501,7 +501,7 @@ const classData = [
                     "The creature has a +4 bonus to AC.",
                     "It has advantage on attack rolls and saving throws.",
                     "When the creature hits a target with a weapon attack or spell attack, that target takes an extra 1d10 radiant damage.",
-                    "Any weapon attack against the creature scores a critical hit on a roll of 18–20.",
+                    "Any weapon attack against the creature scores a critical hit on a roll of 18-20.",
                     "When this effect ends, the creature immediately drops to 0 hit points and is dying. Once you use this feature, you can't use it again until you finish a long rest."
                 ]
             }
@@ -537,7 +537,7 @@ const classData = [
                     "Regardless of the outcome, the target feels a wave of unease pass over it when it makes this save.",
                     "",
                     "Channel Divinity: Blood Puppet",
-                    "Starting at 6th level, you can use your Channel Divinity to briefly control a creature's actions—whether that creature is living or dead. As an action, you target a Large or smaller creature or corpse within 60 feet of you that has blood. A creature you target must succeed on a Wisdom saving throw against your spell save DC or become charmed by you. An unconscious creature automatically fails its saving throw, and isn't incapacitated while you control its actions. A corpse targeted by this effect gains a semblance of life that you control.",
+                    "Starting at 6th level, you can use your Channel Divinity to briefly control a creature's actions-whether that creature is living or dead. As an action, you target a Large or smaller creature or corpse within 60 feet of you that has blood. A creature you target must succeed on a Wisdom saving throw against your spell save DC or become charmed by you. An unconscious creature automatically fails its saving throw, and isn't incapacitated while you control its actions. A corpse targeted by this effect gains a semblance of life that you control.",
                     "",
                     "On the affected creature or animated corpse's turn, you can command it (no action required) to move up to half its speed and use its action to do one of the following:",
                     "",
@@ -553,7 +553,7 @@ const classData = [
                     "Sanguine Recall",
                     "At 6th level, you can sacrifice a portion of your own vitality to recover expended spell slots as an action. The spell slots can have a combined level equal to or less than half your cleric level (rounded up), and none of the slots can be 6th level or higher. You take 1d8 necrotic damage for each spell slot level recovered, which can't be reduced in any way. You can't use this feature again until you finish a long rest.",
                     "",
-                    "For example, if you're an 8th-level cleric, you can recover up to four levels of spell slots—a single 4th-level slot, two 2nd-level slots, a 3rd-level slot and a 1st-level slot, or four 1st-level slots. You then take 4d8 necrotic damage.",
+                    "For example, if you're an 8th-level cleric, you can recover up to four levels of spell slots-a single 4th-level slot, two 2nd-level slots, a 3rd-level slot and a 1st-level slot, or four 1st-level slots. You then take 4d8 necrotic damage.",
                     "",
                     "Divine Strike",
                     "At 8th level, you gain the ability to cause the physical wounds you deal out to bleed profusely. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 necrotic damage to the target.",
@@ -683,7 +683,7 @@ const classData = [
             {
                 "name": "Inquisition Domain",
                 "lines": [
-                    "The Inquisition domain reflects the order of the multiverse and the rejection of tainted magic—at least so far as certain celestial powers see it. Only the divine casters are pure and fit for use. Since arcane magic is strong enough to challenge the gods, divine beings of this domain, such as the Arch Seraph Empyreus, demand magic-using mortals are kept in check. Most zealots root out all arcanists, while some strike fragile truces when complete removal isn't feasible.",
+                    "The Inquisition domain reflects the order of the multiverse and the rejection of tainted magic-at least so far as certain celestial powers see it. Only the divine casters are pure and fit for use. Since arcane magic is strong enough to challenge the gods, divine beings of this domain, such as the Arch Seraph Empyreus, demand magic-using mortals are kept in check. Most zealots root out all arcanists, while some strike fragile truces when complete removal isn't feasible.",
                     "",
                     "Inquisition Domain Spells",
                     "You gain access to the following spells as if they were granted by your class and always have them prepared. They don't count against the number of spells you can prepare each day.",
@@ -854,7 +854,7 @@ const classData = [
         ],
         "changes": [
             {
-                "name": "Divine Intervention — zmiana serwerowa",
+                "name": "Divine Intervention - zmiana serwerowa",
                 "lines": [
                     "When Divine Intervention succeeds, cast one spell from your spell list without any components. You must have an unexpended spell slot of an appropriate level, but casting through this feature does not expend that slot.",
                     "Use the 2014 feature’s normal activation and recovery: from level 10, spend an action and roll percentile dice; a result no higher than your cleric level succeeds. Success prevents another use for 7 days; failure allows another attempt after a long rest. At level 20, success is automatic."
@@ -954,7 +954,7 @@ const classData = [
             {
                 "name": "Circle of the Hive",
                 "lines": [
-                    "Druids of the Circle of the Hive share their body with a plethora of tiny arthropods—insects, arachnids, or even crustaceans. These symbiotes call such druids home, living within their skin, clothes, and hair. This habitation might manifest as a honeycomb-like hive, a silky subcutaneous trapdoor (below which lurks a spider), or butterfly chrysalids hanging from their hair.",
+                    "Druids of the Circle of the Hive share their body with a plethora of tiny arthropods-insects, arachnids, or even crustaceans. These symbiotes call such druids home, living within their skin, clothes, and hair. This habitation might manifest as a honeycomb-like hive, a silky subcutaneous trapdoor (below which lurks a spider), or butterfly chrysalids hanging from their hair.",
                     "",
                     "Druids of this circle relish creating a moving biosphere that sustains a variety of organisms, often seeking out new and exotic species as symbiotic lodgers. These creatures are a part of the druid, nourishing and protecting the druid as the druid nourishes and protects its tenants.",
                     "",
@@ -1162,13 +1162,13 @@ const classData = [
                 ]
             },
             {
-                "name": "Way of the Kensei — zmiany serwerowe",
+                "name": "Way of the Kensei - zmiany serwerowe",
                 "lines": [
-                    "Level 3 — Agile Parry",
+                    "Level 3 - Agile Parry",
                     "If you make an unarmed strike on your turn while holding a melee kensei weapon, you can use that weapon to defend yourself. You gain +2 AC until the start of your next turn while the weapon remains in your hand and you are not incapacitated.",
-                    "Level 3 — Kensei’s Shot",
+                    "Level 3 - Kensei’s Shot",
                     "As a bonus action on your turn, you empower your ranged attacks with kensei weapons until the turn ends. Each hit deals additional damage of the weapon’s type equal to one roll of your Martial Arts die.",
-                    "Level 11 — Sharpen the Blade",
+                    "Level 11 - Sharpen the Blade",
                     "As a bonus action, you can empower your kensei weapon for 1 minute. Attacks with it deal extra damage equal to your Wisdom modifier. After using this benefit, you must finish a long rest before using it again, unless you spend 3 ki points to use it again."
                 ]
             }
@@ -1248,7 +1248,7 @@ const classData = [
                     "",
                     "Trust the Skies. The guidance of a strong breeze. The rumbling warnings of a coming storm. Nature is a source of portent and council that should be heeded.",
                     "",
-                    "Adapt Like the Water. The waters of the ocean can shift around any obstacle—or become the most impassable obstacle of all. They carve away the land to reveal the secrets of the past, or swallow the truth and hide it forever. To embrace this fluidity is to be ready for any challenge.",
+                    "Adapt Like the Water. The waters of the ocean can shift around any obstacle-or become the most impassable obstacle of all. They carve away the land to reveal the secrets of the past, or swallow the truth and hide it forever. To embrace this fluidity is to be ready for any challenge.",
                     "",
                     "Explore the Uncharted. The world is filled with mystery. Through the pursuit of enigmatic ends, one can uncover those who hide their foul deeds, and find the path to becoming something great.",
                     "",
@@ -1401,7 +1401,7 @@ const classData = [
                     "",
                     "Physical Traps. Creating a physical trap takes 1 hour (which can be done during a short or long rest) and uses trap-making materials (valued in gp) specified in the trap's description. After a physical trap activates, its materials are consumed and the trap can't be used again. However, over the course of 10 minutes, you can salvage half the trap-making materials used in the physical trap's construction if it hasn't activated yet.",
                     "",
-                    "Magical Traps. Immediately after you finish a long rest, you can create magical traps—up to a number equal to your Wisdom modifier (minimum 1)—choosing from the options in the Ranger Traps section. Some of these traps require you to expend spell slots in their creation When you finish a long rest, all undeployed magical traps lose their effects.",
+                    "Magical Traps. Immediately after you finish a long rest, you can create magical traps-up to a number equal to your Wisdom modifier (minimum 1)-choosing from the options in the Ranger Traps section. Some of these traps require you to expend spell slots in their creation When you finish a long rest, all undeployed magical traps lose their effects.",
                     "",
                     "While a physical trap's description specifies how it is activated, you have flexibility in activating your magical traps. When you deploy a magical trap, you can choose a size of creature and a distance of up to 30 feet. When a creature of that size or larger comes within the specified distance of an armed trap, the trap activates. As another option, you can intentionally activate an armed magical trap within 150 feet of you using a bonus action or a reaction (with no specific trigger).",
                     "",
@@ -1795,7 +1795,7 @@ const classData = [
                     "You choose from an expanded list of spells when you learn spells. The following spells are added to your spell list: Heroism, Sanctuary, Enhance Ability, Enlarge/Reduce, Haste, Spirit Guardians, Black Tentacles, Freedom of Movement, Contagion and Dominate Person.",
                     "",
                     "Parasitic Weapon",
-                    "Your patron can manifest on and protrude from your body in the form of a parasitic weapon—claws, teeth, tendrils, or other appendages As a bonus action, you can manifest this parasitic weapon; you gain a new attack option that you can use when you take the Attack action on your turn This special attack is a melee weapon attack, with a reach equal to five times your proficiency bonus. You are proficient with this weapon and, when you make a weapon attack with it, you must use your Charisma modifier instead of your Strength modifier for the attack roll The attack deals 1d12 bludgeoning, piercing, or slashing damage on a hit (your choice when you manifest the weapon). You don't add your ability modifier to the damage of the parasitic weapon.",
+                    "Your patron can manifest on and protrude from your body in the form of a parasitic weapon-claws, teeth, tendrils, or other appendages As a bonus action, you can manifest this parasitic weapon; you gain a new attack option that you can use when you take the Attack action on your turn This special attack is a melee weapon attack, with a reach equal to five times your proficiency bonus. You are proficient with this weapon and, when you make a weapon attack with it, you must use your Charisma modifier instead of your Strength modifier for the attack roll The attack deals 1d12 bludgeoning, piercing, or slashing damage on a hit (your choice when you manifest the weapon). You don't add your ability modifier to the damage of the parasitic weapon.",
                     "",
                     "The parasitic weapon retracts back into your body if you are incapacitated or you use a bonus action to end it.",
                     "",
@@ -1834,7 +1834,7 @@ const classData = [
                     "Virulent Form",
                     "Your patron allows you to unleash a modicum of its true power as it envelops your form. As an action, you can gain the following benefits for 1 minute:",
                     "",
-                    "You grow in size by one category—from Medium to Large, for example If you lack the room to grow, your size doesn't change.",
+                    "You grow in size by one category-from Medium to Large, for example If you lack the room to grow, your size doesn't change.",
                     "You gain a number of temporary hit points equal to your Charisma modifier (minimum 1) at the start of each of your turns.",
                     "The damage dice of your parasitic weapon increases to 2d8",
                     "Your parasitic weapon attacks score a critical hit on a roll of 19 or 20.",

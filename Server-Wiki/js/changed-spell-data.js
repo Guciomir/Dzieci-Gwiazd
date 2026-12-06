@@ -769,7 +769,7 @@ const changedSpellData = [
         "range": "Self",
         "components": "V",
         "duration": "Instantaneous",
-        "source": "D&D 5e (2014) — zmiana serwerowa",
+        "source": "D&D 5e (2014)",
         "classes": [
             "Sorcerer",
             "Wizard"
