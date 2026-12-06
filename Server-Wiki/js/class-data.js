@@ -856,7 +856,7 @@ const classData = [
             {
                 "name": "Divine Intervention - zmiana serwerowa",
                 "lines": [
-                    "When Divine Intervention succeeds, cast one spell from your spell list without any components. You must have an unexpended spell slot of an appropriate level, but casting through this feature does not expend that slot.",
+                    "When Divine Intervention succeeds, replicate one spell from the Cleric spell list without any components. You must have an unexpended spell slot of an appropriate level, but casting through this feature does not expend that slot.",
                     "Use the 2014 feature’s normal activation and recovery: from level 10, spend an action and roll percentile dice; a result no higher than your cleric level succeeds. Success prevents another use for 7 days; failure allows another attempt after a long rest. At level 20, success is automatic."
                 ]
             }
