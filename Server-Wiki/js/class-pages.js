@@ -50,6 +50,13 @@ if (classDetails) {
             appendClassElement(spellList, "a", "Spell List").href =
                 "spell_list.html?class=" + encodeURIComponent(entry.name);
         }
+        if (entry.changes?.length) {
+            appendClassElement(classDetails, "h3", "Zmiany serwerowe");
+            for (const change of entry.changes) {
+                appendClassElement(classDetails, "h4", change.name);
+                renderSubclass(classDetails, change.lines);
+            }
+        }
         if (entry.subclasses.length > 0) {
             appendClassElement(classDetails, "h3", "Podklasy");
         }

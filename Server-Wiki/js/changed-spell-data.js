@@ -758,5 +758,26 @@ const changedSpellData = [
             "A visible creature makes a Constitution save, with disadvantage if holding its breath. On failure it takes 7d6 thunder and 7d6 necrotic damage and starts suffocating. Success halves the damage and avoids suffocation. A suffocating target may repeat the save at the end of each turn. Greater Restoration, Heal, or Wish can also restore breathing. Creatures that don't need to breathe are unaffected.",
             "At Higher Levels. Each slot level above 6th adds 1d6 to each damage type."
         ]
+    },
+    {
+        "id": "wish",
+        "name": "Wish",
+        "category": "changed",
+        "level": 9,
+        "school": "Conjuration",
+        "castingTime": "1 action",
+        "range": "Self",
+        "components": "V",
+        "duration": "Instantaneous",
+        "source": "D&D 5e (2014) — zmiana serwerowa",
+        "classes": [
+            "Sorcerer",
+            "Wizard"
+        ],
+        "description": [
+            "Server rule. Use Wish to duplicate a spell of 8th level or lower. The duplicated spell takes effect without its usual requirements, including expensive components. Custom effects and the spell’s other alternative effects are unavailable.",
+            "Exception. If another effect explicitly says Wish can remove or end it, Wish can still do so. This use carries the normal stress and a 33% chance of permanently losing the ability to cast Wish.",
+            "Stress. Until a long rest, each spell you cast deals you 1d10 unavoidable necrotic damage per spell level. Strength drops to 3, if higher, for 2d4 days; each day spent resting with only light activity shortens recovery by two days. Duplicating a spell does not cause this stress."
+        ]
     }
 ];

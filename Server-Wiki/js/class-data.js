@@ -851,6 +851,15 @@ const classData = [
                     "Enemies within the shadows constantly feel the presence of hungry predators watching them, and become frightened as long as they remain inside the affected area. Enemies in the darkness are both blinded and frightened for as long as they remain within its area."
                 ]
             }
+        ],
+        "changes": [
+            {
+                "name": "Divine Intervention — zmiana serwerowa",
+                "lines": [
+                    "When Divine Intervention succeeds, cast one spell from your spell list without any components. You must have an unexpended spell slot of an appropriate level, but casting through this feature does not expend that slot.",
+                    "Use the 2014 feature’s normal activation and recovery: from level 10, spend an action and roll percentile dice; a result no higher than your cleric level succeeds. Success prevents another use for 7 days; failure allows another attempt after a long rest. At level 20, success is automatic."
+                ]
+            }
         ]
     },
     {
@@ -1150,6 +1159,17 @@ const classData = [
                     "",
                     "Force of Personality",
                     "Whenever any creature tries to attack you for the first time on a turn, you can use your reaction to roll a Charisma (Performance or Persuasion) ability check. If your check is higher than the creature's Wisdom ability score, it can't attack you on this turn, and it must choose a new target for its attack, or the attack is wasted."
+                ]
+            },
+            {
+                "name": "Way of the Kensei — zmiany serwerowe",
+                "lines": [
+                    "Level 3 — Agile Parry",
+                    "If you make an unarmed strike on your turn while holding a melee kensei weapon, you can use that weapon to defend yourself. You gain +2 AC until the start of your next turn while the weapon remains in your hand and you are not incapacitated.",
+                    "Level 3 — Kensei’s Shot",
+                    "As a bonus action on your turn, you empower your ranged attacks with kensei weapons until the turn ends. Each hit deals additional damage of the weapon’s type equal to one roll of your Martial Arts die.",
+                    "Level 11 — Sharpen the Blade",
+                    "As a bonus action, you can empower your kensei weapon for 1 minute. Attacks with it deal extra damage equal to your Wisdom modifier. After using this benefit, you must finish a long rest before using it again, unless you spend 3 ki points to use it again."
                 ]
             }
         ]

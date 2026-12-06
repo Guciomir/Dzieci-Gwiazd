@@ -1389,5 +1389,26 @@ const raceData = [
                 "source": "Grim Hollow: The Player's Guide"
             }
         ]
+    },
+    {
+        "id": "shrimple",
+        "name": "Shrimple",
+        "entries": [
+            {
+                "variant": null,
+                "source": "Homebrew — zasady serwera",
+                "lines": [
+                    "Originating from the depths, Shrimples are walking shrimp people. They have developed a strange evolutionary adaptation letting them use their bigger claw to produce a shockwave of pressurised air that they can shoot at both their prey and enemies.",
+                    "Ability Score Increase. When determining your character’s ability scores, increase one score by 2 and increase a different score by 1, or increase three different scores by 1. You can’t raise any of your scores above 20.",
+                    "Creature Type. You are a Monstrosity.",
+                    "Size. You are Medium or Small.",
+                    "Speed. Your walking speed is 30 feet, and you have a swimming speed equal to your walking speed.",
+                    "Limited Amphibiousness. You can breathe air and water, but you need to be submerged at least once every 4 hours to avoid suffocating.",
+                    "Plasma Snap. You can snap your claw as an action to shoot a wave of energy at your opponents in a 30 feet line. The target must pass a Dexterity saving throw (DC 8 + your proficiency bonus + your Strength modifier) or take 1d6 thunder damage. When underwater, the target has disadvantage on the save. The damage increases by 1d6 at 5th, 11th, and 17th level. You can use this feature a number of times equal to your proficiency bonus and regain all uses upon finishing a short rest.",
+                    "Natural Armor. You have chitinous armor. When you aren’t wearing armor, your base AC is 13 + your Dexterity modifier. You can use your natural armor to determine your AC if the armor you wear would leave you with a lower AC. A shield’s benefits apply as normal while you use your natural armor.",
+                    "Languages. Your character can speak, read, and write Common and Aquan."
+                ]
+            }
+        ]
     }
 ];
