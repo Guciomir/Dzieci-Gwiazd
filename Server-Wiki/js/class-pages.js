@@ -45,7 +45,7 @@ if (classDetails) {
     } else {
         document.title = entry.name + " | Server-Wiki";
         appendClassElement(classDetails, "h2", entry.name);
-        if (entry.hasSpellList !== false) {
+        if (entry.hasSpellList !== false && ["artificer", "bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard"].includes(entry.id)) {
             const spellList = appendClassElement(classDetails, "p");
             appendClassElement(spellList, "a", "Spell List").href =
                 "spell_list.html?class=" + encodeURIComponent(entry.name);
