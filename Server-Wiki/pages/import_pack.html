@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import paczki | Server-Wiki</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-click">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="wiki-header">
+            <a class="wiki-brand" href="../index.html" aria-label="Dzieci Gwiazd Wiki — strona główna">
+                <img src="../images/logo.png" alt="" width="50" height="50">
+            </a>
+            <h1>Import paczki</h1>
+            <button type="button" class="wiki-icon-button" id="searchBtn" aria-label="Wyszukiwanie" aria-controls="searchBar" aria-expanded="false">
+                <img src="../images/wiki-search.svg" alt="" width="24" height="24">
+            </button>
+            <button type="button" class="wiki-icon-button" id="menuBtn" aria-label="Menu" aria-controls="wiki-menu" aria-expanded="false">
+                <img src="../images/wiki-menu.svg" alt="" width="24" height="24">
+            </button>
+        </header>
+        <form class="wiki-search" id="searchBar" action="search.html" method="get" role="search" hidden>
+            <input type="search" id="searchInput" name="q" placeholder="Szukaj w wiki…" aria-label="Szukaj w wiki" required>
+            <button type="submit">Szukaj</button>
+        </form>
+        <nav class="wiki-menu" id="wiki-menu" aria-label="Nawigacja główna" inert>
+                <a href="../index.html">Strona główna</a>
+                <div class="wiki-spells-menu">
+                    <button type="button" class="wiki-spells-toggle" aria-expanded="false" aria-controls="wiki-spell-options">Spelle</button>
+                    <div class="wiki-spells-panel" id="wiki-spell-options" inert>
+                        <div class="wiki-spells-options">
+                        <a href="new_spells.html">Nowe spelle</a>
+                        <a href="changed_spells.html">Zmienione spelle</a>
+                    </div>
+                    </div>
+                </div>
+                <a href="changed_feats.html">Featy</a>
+                <a href="races.html">Rasy</a>
+                <a href="classes.html">Klasy</a>
+                <a href="fighting_styles.html">Style walki</a>
+        </nav>
+        <main class="spells-page">
+            <article class="spell-box spell-details">
+                <h2>Dodaj książkę Dzieci Gwiazd do Sharda</h2>
+                <p>Wersja v 80.12.26. Plik DOCX zawiera książkę z opisami. Po imporcie zamień wybrane sekcje na wpisy Sharda, aby wybierać je na kartach postaci.</p>
+                <ol>
+                    <li><a href="../downloads/Dzieci-Gwiazd-v-80.12.26.docx" download>Pobierz książkę DOCX</a>.</li>
+                    <li><a href="https://play.shardtabletop.com/">Otwórz Shard Tabletop</a> i zaloguj się na konto.</li>
+                    <li>W Books wybierz New Book, a następnie Import Book. Wskaż pobrany plik DOCX.</li>
+                    <li>W menu sekcji wybierz Convert i typ treści, na przykład Spell, Race lub Feat. Dla całego działu możesz użyć Convert Children.</li>
+                    <li>Sprawdź utworzone pola, efekty, wybory i zużywane zasoby. Konwersja odtwarza strukturę opisów, a automatyzacje cech wymagają ustawienia w edytorze Sharda. Potwierdź przez Keep and Update Book.</li>
+                    <li>Listy zaklęć są pogrupowane według klas. Konwersja listy może przypisać klasę do odpowiadających jej zaklęć. Sprawdź zgodność nazw z oznaczeniem (G).</li>
+                </ol>
+                <p>Przy wykryciu duplikatu Shard może wskazać istniejący wpis. Sprawdź, czy wybierasz aktualną wersję (G), zanim zatwierdzisz konwersję.</p>
+                <h3>Udostępnij paczkę graczom</h3>
+                <p>Po konwersji otwórz Account - My Packages - New. Nazwij paczkę „Dzieci Gwiazd v 80.12.26”, kliknij Build i wybierz zaimportowaną książkę. Sprawdź zawartość, ponownie kliknij Build i udostępnij paczkę. Shard wymaga subskrypcji do udostępniania paczek.</p>
+                <p><a href="https://www.shardtabletop.com/howto/importing-books-and-content-conversion">Instrukcja importu i konwersji Sharda</a> · <a href="https://www.shardtabletop.com/howto/packaging-content-for-sharing">Instrukcja budowania i udostępniania paczek</a></p>
+                <p><a href="../index.html">Strona główna</a></p>
+            </article>
+        </main>
+    </div>
+    <footer>
+        <p>© 2077 Dzieci Gwiazd</p>
+    </footer>
+
+    <script src="../js/script.js?v=20261206-click"></script>
+</body>
+</html>
