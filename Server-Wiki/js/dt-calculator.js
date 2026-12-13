@@ -9,10 +9,10 @@
  const val=id=>Number(document.getElementById('dt-'+id).value);
  const checked=id=>document.getElementById('dt-'+id).checked;
  const format=n=>new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2}).format(n);
- const modifier=(id,label,initial=0)=>select(id,label,Array.from({length:10},(_,i)=>[i-2,`${i-2>=0?'+':''}${i-2}`])).replace(`value="${initial}"`,`value="${initial}" selected`);
+ const modifier=(id,label,initial=0)=>select(id,label,Array.from({length:16},(_,i)=>[i-5,`${i-5>=0?'+':''}${i-5}`])).replace(`value="${initial}"`,`value="${initial}" selected`);
  function render(){
  const mode=document.getElementById('dt-mode').value;
- if(mode==='work')fields.innerHTML=select('kind','Rodzaj pracy',[[4,'Umiejętność'],[8,'Narzędzia']])+modifier('ability','Modyfikator cechy (np. DEX 14 to +2)',4)+select('pb','Premia z biegłości (PB)',[[2,'+2'],[3,'+3'],[4,'+4'],[5,'+5'],[6,'+6']])+select('prof','Biegłość',[[0,'Brak biegłości'],[1,'Biegłość'],[2,'Ekspertyza (podwójne PB)']])+num('days','Liczba DT',1,1);
+ if(mode==='work')fields.innerHTML=select('kind','Rodzaj pracy',[[4,'Umiejętność'],[8,'Narzędzia']])+modifier('ability','Modyfikator cechy (np. DEX 14 to +2)',4)+select('pb','Premia z biegłości (PB)',Array.from({length:11},(_,i)=>[i+2,'+'+(i+2)]))+select('prof','Biegłość',[[0,'Brak biegłości'],[1,'Biegłość'],[2,'Ekspertyza (podwójne PB)']])+num('days','Liczba DT',1,1);
  if(mode==='learn')fields.innerHTML=select('base','Przedmiot nauki',[[15,'Język'],[20,'Narzędzia'],[20,'Broń'],[30,'Umiejętność']])+modifier('mod','Modyfikator cechy (np. INT 12 to +1)')+'<p>Język: INT; narzędzia: INT lub WIS; broń: STR lub DEX; skill: odpowiednia cecha. Tylko jedna dodatkowa umiejętność na postać, bez ekspertyzy.</p>';
  if(mode==='craft'||mode==='scroll')fields.innerHTML=num('price','Cena bazowa w GP',600,0)+check(mode==='craft'?'expert':'scribe',mode==='craft'?'Ekspertyza w narzędziach':'Order of Scribes, poziom 10+')+(mode==='scroll'?'<p>Zaklęcie musi być znane i możliwe do rzucenia. Koszt komponentów materialnych uwzględnij osobno.</p>':'');
  if(mode==='copy')fields.innerHTML=modifier('int','Modyfikator INT (np. INT 18 to +4)',4)+[1,2,3,4,5,6,7,8,9].map(level=>num('count'+level,'Liczba zaklęć poziomu '+level,0,0)+num('special'+level,'W tym zaklęcia szkoły specjalizacji (poziom '+level+')',0,0)).join('');
