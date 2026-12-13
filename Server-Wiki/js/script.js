@@ -62,11 +62,12 @@ tabs.forEach(tab => {
         tab.classList.add("active");
     });
 });
-const spellToggle = document.querySelector(".wiki-spells-toggle");
-const spellPanel = document.getElementById("wiki-spell-options");
-spellToggle.addEventListener("click", () => {
-    const open = spellToggle.getAttribute("aria-expanded") !== "true";
-    spellToggle.setAttribute("aria-expanded", String(open));
-    spellPanel.inert = !open;
-    spellPanel.classList.toggle("is-open", open);
+document.querySelectorAll('.wiki-spells-toggle').forEach(toggle => {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.inert = !open;
+        panel.classList.toggle('is-open', open);
+    });
 });
