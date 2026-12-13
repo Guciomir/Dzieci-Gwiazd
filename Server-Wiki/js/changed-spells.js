@@ -19,7 +19,7 @@ if (spellRows) {
     ].find(name => name.toLowerCase() === requestedClass?.toLowerCase());
 
     if (classHeading && spellClass) {
-        classHeading.textContent = spellClass + " Spell List";
+        classHeading.textContent = spellClass + " - lista zaklęć";
         document.title = classHeading.textContent + " | Server-Wiki";
     }
 
@@ -104,7 +104,7 @@ if (spellContent) {
         }
         if (spell.classes.length > 0) {
             const paragraph = appendSpellElement(spellContent, "p", "");
-            appendSpellElement(paragraph, "strong", "Spell Lists.");
+            appendSpellElement(paragraph, "strong", "Listy zaklęć:");
             spell.classes.forEach((name, index) => {
                 paragraph.append(index === 0 ? " " : ", ");
                 const link = appendSpellElement(paragraph, "a", name);

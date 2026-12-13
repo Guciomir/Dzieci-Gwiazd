@@ -47,7 +47,7 @@ if (classDetails) {
         appendClassElement(classDetails, "h2", entry.name);
         if (entry.hasSpellList !== false && ["artificer", "bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard"].includes(entry.id)) {
             const spellList = appendClassElement(classDetails, "p");
-            appendClassElement(spellList, "a", "Spell List").href =
+            appendClassElement(spellList, "a", "Lista zaklęć").href =
                 "spell_list.html?class=" + encodeURIComponent(entry.name);
         }
         if (entry.changes?.length) {

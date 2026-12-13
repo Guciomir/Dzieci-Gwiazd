@@ -72,6 +72,10 @@ if (searchResults) {
 
     if (query) {
         const entries = [
+            {name: "Downtime", aliases: "DT praca nauka crafting wytwarzanie zwoje przebudowa postaci", group: "Zasady serwerowe", url: "downtime.html"},
+            {name: "Harvesting", aliases: "pozyskiwanie komponentów zbieranie części materiały esencje", group: "Zasady serwerowe", url: "harvesting.html"},
+            {name: "Style walki", aliases: "fighting styles Two-Weapon Fighting Close Quarters Shooter", group: "Zasady serwerowe", url: "fighting_styles.html"},
+            {name: "Jak stworzyć postać", aliases: "poradnik Shard tworzenie postaci", group: "Poradniki", url: "create_character.html"},
             ...classData.map(entry => ({
                 name: entry.name,
                 aliases: entry.subclasses.map(subclass => subclass.name).join(" "),
@@ -91,7 +95,7 @@ if (searchResults) {
             })),
             ...changedSpellData.map(spell => ({
                 name: spell.name,
-                group: spell.category === "new" ? "Nowe spelle" : "Zmienione spelle",
+                group: spell.category === "new" ? "Nowe zaklęcia" : "Zmienione zaklęcia",
                 url: "changed_spell.html?id=" + encodeURIComponent(spell.id),
             })),
         ];
