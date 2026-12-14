@@ -12,11 +12,32 @@ const milesPerPixel=500/911, svgNS='http://www.w3.org/2000/svg';
 let measuring=false,measurePoints=[];
 const overlay=document.createElementNS(svgNS,'svg');overlay.id='map-ruler';overlay.setAttribute('viewBox','0 0 5100 3300');layer.append(overlay);
 const rulerButton=document.getElementById('map-measure'),rulerResult=document.getElementById('map-distance');
+
+let lastDistance=0;
+const travelMode=document.getElementById('travel-mode'),travelSpeed=document.getElementById('travel-speed'),travelHours=document.getElementById('travel-hours'),travelTerrain=document.getElementById('travel-terrain');
+function updateTravel(miles){
+ lastDistance=miles;const mode=travelMode.value,ship=mode==='ship',dragon=mode==='dragon',custom=ship||dragon;
+ document.getElementById('travel-speed-label').hidden=!custom;document.getElementById('travel-hours-label').hidden=!custom;travelTerrain.disabled=custom;
+ document.getElementById('travel-speed-unit').textContent=ship?'mil / godzinę':'stóp / rundę (prędkość lotu smoka)';
+ document.getElementById('travel-note').textContent=ship?'Statek płynie z prędkością jednostki: tempo nie zmienia wyniku. 2 mile/h i 24 h/dobę to przykład żaglowca z załogą zmianową; wpisz parametry swojego statku.':dragon?'Wpisz prędkość lotu konkretnego smoka. 80 stóp to wartość przykładowa. Przyjęto przelicznik podróży specjalnej: prędkość / 10 mil na godzinę; tempo szybkie ×4/3, wolne ×2/3. Dostępność lotu przez cały wybrany czas ustala MG.':mode==='horse'?'Konno: dobowe tempo 30 / 24 / 18 mil, tak jak pieszo. Galop i zmiany wierzchowców nie są doliczane.':'Pieszo: 8 godzin podróży dziennie. Szybko: 30 mil, normalnie: 24 mile, wolno: 18 mil.';
+ const target=document.getElementById('travel-result');
+ if(custom&&(!travelSpeed.validity.valid||!travelHours.validity.valid||travelSpeed.value===''||travelHours.value==='')){target.textContent='Wpisz poprawną prędkość i liczbę godzin.';return;}
+ if(miles<=0){target.textContent='Zaznacz co najmniej dwa punkty miarą na mapie.';return;}
+ const terrain=!custom&&travelTerrain.checked?.5:1;
+ const base=ship?+travelSpeed.value*+travelHours.value:dragon?+travelSpeed.value/10*+travelHours.value:24;
+ const rates=ship?[base,base,base]:dragon?[base*4/3,base,base*2/3]:[30*terrain,24*terrain,18*terrain];
+ const table=document.createElement('table');table.className='spell-table';const head=table.createTHead().insertRow();for(const t of ['Tempo','Dystans / dobę','Dni podróży','Rozpoczęte dni']){const th=document.createElement('th');th.textContent=t;head.append(th);}const body=table.createTBody();
+ rates.forEach((rate,i)=>{const days=miles/rate,row=body.insertRow();for(const value of [['Szybkie','Normalne','Wolne'][i],rate.toLocaleString('pl-PL',{maximumFractionDigits:1})+' mil',days.toLocaleString('pl-PL',{maximumFractionDigits:2}),String(Math.ceil(Number(days.toFixed(8))))])row.insertCell().textContent=value;});target.replaceChildren(table);
+}
+travelMode.addEventListener('change',()=>{travelSpeed.value=travelMode.value==='ship'?2:80;travelHours.value=travelMode.value==='ship'?24:8;updateTravel(lastDistance);});
+for(const input of [travelSpeed,travelHours,travelTerrain])input.addEventListener('input',()=>updateTravel(lastDistance));
+
 function renderMeasure(){
  overlay.replaceChildren();let pixels=0;
  if(measurePoints.length){const line=document.createElementNS(svgNS,'polyline');line.setAttribute('points',measurePoints.map(p=>p.x+','+p.y).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#c63172');line.setAttribute('stroke-width','3');line.setAttribute('vector-effect','non-scaling-stroke');overlay.append(line);}
  measurePoints.forEach((p,i)=>{if(i)pixels+=Math.hypot(p.x-measurePoints[i-1].x,p.y-measurePoints[i-1].y);const dot=document.createElementNS(svgNS,'circle');dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.setAttribute('r',5/scale);dot.setAttribute('fill','white');dot.setAttribute('stroke','#c63172');dot.setAttribute('stroke-width','2');dot.setAttribute('vector-effect','non-scaling-stroke');overlay.append(dot);});
  const miles=pixels*milesPerPixel;
+ updateTravel(miles);
  rulerResult.textContent=measurePoints.length<2?(measuring?'Kliknij punkt początkowy i kolejne punkty trasy.':'Włącz miarę, aby wyznaczyć trasę.'):`Dystans: ${miles.toLocaleString('pl-PL',{maximumFractionDigits:1})} mil / ${(miles*1.609344).toLocaleString('pl-PL',{maximumFractionDigits:1})} km (${measurePoints.length-1} odcinków).`;
 }
 function setMeasuring(active){measuring=active;rulerButton.setAttribute('aria-pressed',String(active));viewport.classList.toggle('is-measuring',active);renderMeasure();}
