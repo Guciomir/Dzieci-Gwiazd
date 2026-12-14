@@ -260,8 +260,6 @@ main.spells-page {
 .spell-box .tab.active {
     background: #9d73c4;
     color: #fff;
-    padding-top: 7px;
-    padding-bottom: 7px;
 }
 
 .spell-table-panel {
@@ -453,3 +451,25 @@ main.spells-page {
 .wiki-menu > * { flex-shrink:0; }
 .wiki-spells-options { display:flex; flex-direction:column; gap:6px; }
 .wiki-spells-panel.is-open > .wiki-spells-options { margin-top:6px; }
+
+/* Shared responsive layout for catalogue and detail pages. */
+main.spells-page{width:calc(100% - 28px);min-width:0}
+.spell-box{box-sizing:border-box;min-width:0}
+.spell-box .tab.active{padding-block:5px}
+.spell-details{overflow-wrap:anywhere}
+.spell-details img:not(#map-layer>img):not(#triboar-layer>img){max-width:100%;height:auto}
+.spell-details figure{max-width:100%}
+.spell-details .spell-table{min-width:0}
+.spell-details .spell-table th{white-space:normal}
+.spell-details input,.spell-details select{box-sizing:border-box;max-width:100%;min-width:0}
+.spell-table-panel{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:600px){
+ main.spells-page{width:calc(100% - 20px);margin:10px auto;padding:0}
+ .spell-box{padding:12px}
+ .spell-details h2{font-size:clamp(25px,7vw,34px);margin-bottom:20px}
+ .spell-box .tab{font-size:14px;padding:7px 9px;min-height:36px}
+ .spell-box .tab.active{padding-block:7px}
+ .spell-table-panel{padding:10px}
+ .spell-details .spell-table{font-size:14px}
+ .spell-details .spell-table th,.spell-details .spell-table td{padding:8px 6px}
+}
