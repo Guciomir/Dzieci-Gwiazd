@@ -446,3 +446,10 @@ main.spells-page {
         transition: none;
     }
 }
+
+/* Equal spacing for links and expandable navigation groups. */
+.wiki-menu { display:flex; flex-direction:column; gap:6px; }
+.wiki-menu a,.wiki-spells-toggle { box-sizing:border-box; margin:0; min-height:48px; padding:12px 10px; line-height:24px; flex-shrink:0; }
+.wiki-menu > * { flex-shrink:0; }
+.wiki-spells-options { display:flex; flex-direction:column; gap:6px; }
+.wiki-spells-panel.is-open > .wiki-spells-options { margin-top:6px; }
