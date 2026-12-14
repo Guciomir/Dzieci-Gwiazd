@@ -1,0 +1,1 @@
+#d20-background{position:fixed;right:-4vw;top:15vh;width:min(65vw,850px);height:min(75vh,850px);pointer-events:none;z-index:0}.wrapper{position:relative;z-index:1}body>footer{position:relative;z-index:1}@media(max-width:650px){#d20-background{width:100vw;height:65vh;right:-20vw;top:25vh;opacity:.5}}
