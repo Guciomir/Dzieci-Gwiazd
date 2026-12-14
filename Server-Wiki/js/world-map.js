@@ -2,9 +2,9 @@
 const viewport=document.getElementById('map-viewport'),layer=document.getElementById('map-layer');
 let scale=1,x=0,y=0,drag=null,moved=false;
 const fit=()=>Math.min(viewport.clientWidth/5100,viewport.clientHeight/3300);
-function draw(){const min=fit();scale=Math.max(min,Math.min(10,scale));x=Math.max(Math.min(0,viewport.clientWidth-5100*scale),Math.min(x,Math.max(0,(viewport.clientWidth-5100*scale)/2)));y=Math.max(Math.min(0,viewport.clientHeight-3300*scale),Math.min(y,Math.max(0,(viewport.clientHeight-3300*scale)/2)));layer.style.setProperty('--marker-scale',1/scale);document.getElementById('map-zoom').value=scale;document.getElementById('map-level').textContent=Math.round(scale*100)+' %';layer.style.transform=`translate(${x}px,${y}px) scale(${scale})`;renderMeasure();}
+function draw(){const min=Math.min(.2,fit());scale=Math.max(min,Math.min(10,scale));x=Math.max(Math.min(0,viewport.clientWidth-5100*scale),Math.min(x,Math.max(0,(viewport.clientWidth-5100*scale)/2)));y=Math.max(Math.min(0,viewport.clientHeight-3300*scale),Math.min(y,Math.max(0,(viewport.clientHeight-3300*scale)/2)));layer.style.setProperty('--marker-scale',1/scale);document.getElementById('map-zoom').value=scale;document.getElementById('map-level').textContent=Math.round(scale*100)+' %';layer.style.transform=`translate(${x}px,${y}px) scale(${scale})`;renderMeasure();}
 function reset(){scale=fit();x=(viewport.clientWidth-5100*scale)/2;y=(viewport.clientHeight-3300*scale)/2;draw();}
-function zoom(f,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2){const next=Math.max(fit(),Math.min(10,scale*f));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;draw();}
+function zoom(f,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2){const next=Math.max(Math.min(.2,fit()),Math.min(10,scale*f));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;draw();}
 for(const p of worldMapLocations){const a=document.createElement('a');a.className='map-point map-'+p.type;a.href='location_'+p.id+'.html';a.style.left=p.x*5100+'px';a.style.top=p.y*3300+'px';a.setAttribute('aria-label',p.name);a.title=p.name;if(p.type==='lair'){a.innerHTML='<svg class="lair-symbol" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 L26 25 H2 Z" fill="white" stroke="#222" stroke-width="2" stroke-linejoin="round"/></svg>';}const label=document.createElement('span');label.textContent=p.name;a.append(label);document.getElementById('map-markers').append(a);}
 
 // Calibration: the printed 0-500 mile scale spans 911 pixels in the 5100px image.
@@ -64,5 +64,5 @@ viewport.addEventListener('dblclick',e=>{if(measuring)return;if(e.target.closest
 document.getElementById('map-fullscreen').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.getElementById('map-shell').requestFullscreen();};
 document.addEventListener('fullscreenchange',()=>requestAnimationFrame(draw));
 viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;if(e.key==='+'||e.key==='=')zoom(1.4);else if(e.key==='-')zoom(1/1.4);else if(e.key==='0')reset();else return;e.preventDefault();});
-reset();focusPlace(location.hash.slice(1));
+scale=.2;x=(viewport.clientWidth-5100*scale)/2;y=(viewport.clientHeight-3300*scale)/2;draw();focusPlace(location.hash.slice(1));
 })();
