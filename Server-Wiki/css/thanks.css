@@ -1,1 +1,2 @@
 .thanks-list{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:20px 0}.thanks-list li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #49414f;border-radius:5px;background:#1a181ccc;flex:1 1 190px;min-width:0}.thanks-list img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex-shrink:0}.thanks-list span{overflow-wrap:anywhere;font-size:15px}@media(max-width:500px){.thanks-list li{flex-basis:100%}}
+.thanks-list .team-role{display:block;margin-top:4px;color:#b9a2cd;font-size:12px;line-height:1.4}
