@@ -360,5 +360,18 @@ const featData = [
         "description": [
             "Gain proficiency in Nature or Survival. Difficult terrain does not slow you, and only magic can make you lose your way in natural surroundings."
         ]
+    },
+    {
+        "id": "gunner",
+        "name": "Gunner",
+        "category": "changed",
+        "source": "Tasha’s Cauldron of Everything - zmiana serwerowa",
+        "description": [
+            "Your Dexterity increases by 1, up to 20.",
+            "You become proficient with firearms.",
+            "Server change: the benefit that normally ignores Loading instead reduces firearm reloading by one action for firearms you are proficient with. Reload still applies; this feat does not remove the need to reload.",
+            "A hostile creature within 5 feet does not, by itself, give you disadvantage on ranged attack rolls.",
+            "Firearm proficiency also removes the extra +1 Misfire imposed for lacking proficiency under the server firearm rules."
+        ]
     }
 ];
