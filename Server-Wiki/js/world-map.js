@@ -57,7 +57,7 @@ viewport.addEventListener('pointermove',e=>{if(touches.size>1)return;if(!drag||d
 viewport.addEventListener('pointerup',()=>{drag=null;});viewport.addEventListener('pointercancel',()=>{drag=null;});viewport.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);
 viewport.addEventListener('wheel',e=>{e.preventDefault();const r=viewport.getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top);},{passive:false});
 document.getElementById('map-in').onclick=()=>zoom(1.4);document.getElementById('map-out').onclick=()=>zoom(1/1.4);document.getElementById('map-reset').onclick=reset;
-function focusPlace(id){const p=worldMapLocations.find(p=>p.id===id);if(!p)return;scale=Math.max(fit(),.9);x=viewport.clientWidth/2-p.x*5100*scale;y=viewport.clientHeight/2-p.y*3300*scale;draw();}
+function focusPlace(id){if(id==='coryberry')id='conyberry';const p=worldMapLocations.find(p=>p.id===id);if(!p)return;scale=Math.max(fit(),.9);x=viewport.clientWidth/2-p.x*5100*scale;y=viewport.clientHeight/2-p.y*3300*scale;draw();}
 document.getElementById('map-place').onchange=e=>focusPlace(e.target.value);window.addEventListener('resize',draw);
 document.getElementById('map-zoom').addEventListener('input',e=>zoom(+e.target.value/scale));
 viewport.addEventListener('dblclick',e=>{if(measuring)return;if(e.target.closest('.map-point'))return;const p=viewport.getBoundingClientRect();zoom(e.shiftKey?.5:2,e.clientX-p.left,e.clientY-p.top);});
