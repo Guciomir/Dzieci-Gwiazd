@@ -71,3 +71,13 @@ document.querySelectorAll('.wiki-spells-toggle').forEach(toggle => {
         panel.classList.toggle('is-open', open);
     });
 });
+
+// Keep the ship map in the shared Story menu on every subpage.
+const shipMenuAnchor = document.querySelector('.wiki-menu a[href$="world_map.html"]');
+if (shipMenuAnchor && !document.querySelector('.wiki-menu a[href$="ship_map.html"]')) {
+    const shipLink = document.createElement('a');
+    shipLink.href = shipMenuAnchor.getAttribute('href').replace('world_map.html', 'ship_map.html');
+    shipLink.textContent = 'Mapa statku';
+    if (location.pathname.endsWith('/ship_map.html')) shipLink.setAttribute('aria-current', 'page');
+    shipMenuAnchor.after(shipLink);
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa statku | Server-Wiki</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261214-font-restored">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+<link rel="stylesheet" href="../css/ship-map.css?v=20261218">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="wiki-header">
+            <a class="wiki-brand" href="../index.html" aria-label="Dzieci Gwiazd Wiki — strona główna">
+                <img src="../images/logo.png" alt="" width="50" height="50">
+            </a>
+            <h1>Mapa statku</h1>
+            <button type="button" class="wiki-icon-button" id="searchBtn" aria-label="Wyszukiwanie" aria-controls="searchBar" aria-expanded="false">
+                <img src="../images/wiki-search.svg" alt="" width="24" height="24">
+            </button>
+            <button type="button" class="wiki-icon-button" id="menuBtn" aria-label="Menu" aria-controls="wiki-menu" aria-expanded="false">
+                <img src="../images/wiki-menu.svg" alt="" width="24" height="24">
+            </button>
+        </header>
+        <form class="wiki-search" id="searchBar" action="search.html" method="get" role="search" hidden>
+            <input type="search" id="searchInput" name="q" placeholder="Szukaj w wiki…" aria-label="Szukaj w wiki" required>
+            <button type="submit">Szukaj</button>
+        </form>
+        <nav class="wiki-menu" id="wiki-menu" aria-label="Nawigacja główna" inert>
+                <a href="../index.html">Strona główna</a>
+                <div class="wiki-spells-menu"><button type="button" class="wiki-spells-toggle" aria-expanded="false" aria-controls="wiki-character-options">Kreacja postaci</button><div class="wiki-spells-panel" id="wiki-character-options" inert><div class="wiki-spells-options"><div class="wiki-spells-menu">
+                    <button type="button" class="wiki-spells-toggle" aria-expanded="false" aria-controls="wiki-spell-options">Zaklęcia</button>
+                    <div class="wiki-spells-panel" id="wiki-spell-options" inert>
+                        <div class="wiki-spells-options">
+                        <a href="new_spells.html">Nowe zaklęcia</a>
+                        <a href="changed_spells.html">Zmienione zaklęcia</a>
+                    </div>
+                    </div>
+                </div>
+                <a href="changed_feats.html">Featy</a>
+                <a href="races.html">Rasy</a>
+                <a href="classes.html">Klasy</a>
+                <a href="fighting_styles.html">Style walki</a>
+        </div></div></div><div class="wiki-spells-menu"><button type="button" class="wiki-spells-toggle" aria-expanded="false" aria-controls="wiki-server-options">Zasady serwerowe</button><div class="wiki-spells-panel" id="wiki-server-options" inert><div class="wiki-spells-options"><a href="harvesting.html">Harvesting</a><a href="downtime.html">Downtime</a><a href="firearms.html">Broń palna</a></div></div></div><div class="wiki-spells-menu"><button type="button" class="wiki-spells-toggle" aria-expanded="false" aria-controls="wiki-story-options">Fabuła</button><div class="wiki-spells-panel" id="wiki-story-options" inert><div class="wiki-spells-options"><a href="world_map.html">Mapa okolicy statku</a><a href="guild_npcs.html">NPC w gildii</a></div></div></div></nav>
+        <main class="spells-page"><article class="spell-box spell-details"><h2>Mapa statku</h2><p>Wieloryb - plan pokładów. Kliknij numer pokoju, aby sprawdzić jego położenie. Numeracja 1-29 odpowiada oznaczeniom na planach.</p>
+<div class="ship-layout"><section class="ship-map-panel" aria-label="Interaktywna mapa statku"><div class="ship-controls"><label>Pokład <select id="ship-deck"><option value="all">Wszystkie pokłady</option><option value="observation">Obserwacyjny</option><option value="gallery">Galeria</option><option value="promenade">Spacerowy</option><option value="quarter">Kwatery</option><option value="command">Dowodzenia</option><option value="cargo">Ładownia</option></select></label><button type="button" id="ship-plus" aria-label="Powiększ mapę">+</button><button type="button" id="ship-minus" aria-label="Pomniejsz mapę">-</button><button type="button" id="ship-reset">Cały statek</button><label>Zoom <input id="ship-zoom" type="range" min="0.05" max="3" step="0.01" value="0.2"></label><output id="ship-level"></output><button type="button" id="ship-fullscreen">Pełny ekran</button></div><div id="ship-viewport" tabindex="0" aria-label="Mapa statku. Przybliżaj klawiszami plus i minus, przesuwaj strzałkami."><div id="ship-layer"><img src="../images/ship-map.png" width="2848" height="3531" alt="Plan sześciu pokładów statku Wieloryb" draggable="false"><div id="ship-pins"></div></div></div><p class="ship-help">Przeciągaj mapę. Przybliżaj kółkiem myszy, suwakiem, dwuklikiem lub gestem dwoma palcami. Klawisz 0 pokazuje cały statek. Skala planu: 1 kratka = 5 stóp.</p></section>
+<aside class="ship-room-panel"><h3>Pomieszczenia</h3><label for="ship-room">Wybierz pokój</label><select id="ship-room"><option value="">Wybierz numer 1-29</option></select><section id="ship-room-info" aria-live="polite"><h4>Wybierz pokój na mapie</h4><p>Wskaż numer lub wybierz go z listy.</p></section><div id="ship-room-list" aria-label="Numery pomieszczeń"></div></aside></div><p><a href="../images/ship-map.png" target="_blank" rel="noopener">Otwórz plan w pełnej rozdzielczości</a></p></article></main>
+    </div>
+    <footer>
+        <p>© 2077 Dzieci Gwiazd</p>
+    </footer>
+
+    <script src="../js/script.js?v=20261213-server-menu"></script>
+<script src="../js/ship-map.js?v=20261218"></script></body>
+</html>
