@@ -23,7 +23,6 @@ add(37,'promenade',1880,1370,'Jadalnia');
 add(38,'promenade',2220,1340,'Kuchnia');
 add(39,'promenade',2480,1370,'Spiżarnia');
 add(40,'promenade',1080,1140,'Wysuwany trap pasażerski - górny');
-add(41,'promenade',1080,1595,'Wysuwany trap pasażerski - dolny');
 add(42,'promenade',880,1225,'Przejście w podłodze na pokład kwater');
 add(43,'quarter',1790,2050,'Przestrzeń ładunkowa z systemem bloczków');
 add(44,'quarter',880,2190,'Przejście w podłodze na pokład spacerowy');
@@ -37,6 +36,7 @@ add(51,'command',1760,2740,'Centralna przestrzeń ładunkowa');
 add(52,'command',2140,2740,'Wyrzutnia ładunku');
 add(53,'cargo',700,3300,'Rampa załadunkowa');
 add(54,'cargo',1400,3300,'Przestrzeń ładunkowa');
+add(55,'promenade',940,1370,'Tablica ogłoszeń');
 let scale=1,x=0,y=0,selected=null,drag=null,moved=false;
 const pointers=new Map();let pinch=null;
 const fit=()=>Math.min(v.clientWidth/W,v.clientHeight/H);
@@ -44,8 +44,8 @@ function draw(){scale=Math.max(fit(),Math.min(3,scale));x=W*scale<v.clientWidth?
 function zoom(next,cx=v.clientWidth/2,cy=v.clientHeight/2){next=Math.max(fit(),Math.min(3,next));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;draw();}
 function frame(box){const [bx,by,bw,bh]=box;scale=Math.min(v.clientWidth/bw,v.clientHeight/bh)*.94;x=v.clientWidth/2-(bx+bw/2)*scale;y=v.clientHeight/2-(by+bh/2)*scale;draw();}
 function showDeck(){if(deck.value==='all')frame([0,0,W,H]);else frame(decks[deck.value].box);}
-function select(id,center){const p=rooms.find(r=>r.id===Number(id));if(!p)return;selected=p.id;pick.value=p.id;deck.value=p.deck;info.replaceChildren();const h=document.createElement('h4');h.textContent='Pomieszczenie '+p.id;const a=document.createElement('p');a.textContent=decks[p.deck].name;const b=document.createElement('p');b.textContent=p.type;info.append(h,a,b);document.querySelectorAll('[data-room]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.room)===p.id)));if(center){scale=Math.max(fit(),.85);x=v.clientWidth/2-p.x*scale;y=v.clientHeight/2-p.y*scale;draw();}}
-rooms.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.id+' - '+p.type+' ('+decks[p.deck].name+')';pick.append(o);for(const parent of ['ship-pins','ship-room-list']){const b=document.createElement('button');b.type='button';b.textContent=p.id;b.dataset.room=p.id;b.setAttribute('aria-label','Pomieszczenie '+p.id+' - '+p.type);b.setAttribute('aria-pressed','false');b.title='Pomieszczenie '+p.id+' - '+p.type;if(parent==='ship-pins'){b.className='ship-pin';b.style.left=p.x+'px';b.style.top=p.y+'px';}b.addEventListener('click',()=>select(p.id,parent==='ship-room-list'));document.getElementById(parent).append(b);}});
+function select(id,center){const p=rooms.find(r=>r.id===Number(id));if(!p)return;selected=p.id;pick.value=p.id;deck.value=p.deck;info.replaceChildren();const h=document.createElement('h4');h.textContent=p.id<=29?'Pokój '+p.id:p.type;const a=document.createElement('p');a.textContent=decks[p.deck].name;const b=document.createElement('p');b.textContent=p.type;if(p.id<=29)info.append(h,a,b);else info.append(h,a);document.querySelectorAll('[data-room]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.room)===p.id)));if(center){scale=Math.max(fit(),.85);x=v.clientWidth/2-p.x*scale;y=v.clientHeight/2-p.y*scale;draw();}}
+rooms.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=(p.id<=29?p.id+' - ':'')+p.type+' ('+decks[p.deck].name+')';pick.append(o);for(const parent of ['ship-pins','ship-room-list']){const b=document.createElement('button');b.type='button';b.textContent=p.id<=29?p.id:(parent==='ship-pins'?(p.id===55?'▤':'•'):p.type);b.dataset.room=p.id;b.setAttribute('aria-label',(p.id<=29?'Pokój '+p.id+' - ':'')+p.type);b.setAttribute('aria-pressed','false');b.title=(p.id<=29?'Pokój '+p.id+' - ':'')+p.type;if(parent==='ship-pins'){b.className='ship-pin'+(p.id>29?' ship-special-pin':'');b.style.left=p.x+'px';b.style.top=p.y+'px';if(p.id>29){const label=document.createElement('span');label.className='ship-pin-label';label.textContent=p.type;b.append(label);}}else if(p.id>29){b.classList.add('ship-special-list');}b.addEventListener('click',()=>select(p.id,parent==='ship-room-list'));document.getElementById(parent).append(b);}});
 pick.addEventListener('change',()=>select(pick.value,true));deck.addEventListener('change',showDeck);
 document.getElementById('ship-plus').onclick=()=>zoom(scale*1.35);document.getElementById('ship-minus').onclick=()=>zoom(scale/1.35);document.getElementById('ship-reset').onclick=()=>{deck.value='all';showDeck();};slider.oninput=()=>zoom(Number(slider.value));
 v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();zoom(scale*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top);},{passive:false});v.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;const r=v.getBoundingClientRect();zoom(scale*(e.shiftKey?.5:2),e.clientX-r.left,e.clientY-r.top);});
@@ -56,3 +56,4 @@ v.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropa
 v.addEventListener('keydown',e=>{if(e.target!==v)return;if(['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault();if(e.key==='+'||e.key==='=')zoom(scale*1.35);else if(e.key==='-')zoom(scale/1.35);else if(e.key==='0'){deck.value='all';showDeck();}else{if(e.key==='ArrowLeft')x+=60;if(e.key==='ArrowRight')x-=60;if(e.key==='ArrowUp')y+=60;if(e.key==='ArrowDown')y-=60;draw();}});
 document.getElementById('ship-fullscreen').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.ship-map-panel').requestFullscreen();};document.addEventListener('fullscreenchange',()=>requestAnimationFrame(showDeck));new ResizeObserver(()=>draw()).observe(v);showDeck();
 })();
+
