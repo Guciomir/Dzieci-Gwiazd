@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const v=document.getElementById('ship-viewport'),layer=document.getElementById('ship-layer'),deck=document.getElementById('ship-deck'),pick=document.getElementById('ship-room'),info=document.getElementById('ship-room-info'),slider=document.getElementById('ship-zoom');
+const v=document.getElementById('ship-viewport'),layer=document.getElementById('ship-layer'),deck=document.getElementById('ship-deck'),info=document.getElementById('ship-room-info'),slider=document.getElementById('ship-zoom');
 const W=2848,H=3531;
 const decks={observation:{name:'Pokład obserwacyjny',box:[860,80,1190,310]},gallery:{name:'Galeria',box:[640,520,1780,440]},promenade:{name:'Pokład spacerowy',box:[0,1080,2700,570]},quarter:{name:'Pokład kwater',box:[0,1760,2370,570]},command:{name:'Pokład dowodzenia',box:[0,2430,2330,610]},cargo:{name:'Ładownia',box:[140,3020,1750,510]}};
 const rooms=[];
@@ -36,7 +36,7 @@ add(51,'command',1760,2740,'Centralna przestrzeń ładunkowa');
 add(52,'command',2140,2740,'Wyrzutnia ładunku');
 add(53,'cargo',700,3300,'Rampa załadunkowa');
 add(54,'cargo',1400,3300,'Przestrzeń ładunkowa');
-add(55,'promenade',940,1370,'Tablica ogłoszeń');
+add(55,'promenade',1138,1230,'Tablica ogłoszeń');
 let scale=1,x=0,y=0,selected=null,drag=null,moved=false;
 const pointers=new Map();let pinch=null;
 const fit=()=>Math.min(v.clientWidth/W,v.clientHeight/H);
@@ -44,9 +44,9 @@ function draw(){scale=Math.max(fit(),Math.min(3,scale));x=W*scale<v.clientWidth?
 function zoom(next,cx=v.clientWidth/2,cy=v.clientHeight/2){next=Math.max(fit(),Math.min(3,next));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;draw();}
 function frame(box){const [bx,by,bw,bh]=box;scale=Math.min(v.clientWidth/bw,v.clientHeight/bh)*.94;x=v.clientWidth/2-(bx+bw/2)*scale;y=v.clientHeight/2-(by+bh/2)*scale;draw();}
 function showDeck(){if(deck.value==='all')frame([0,0,W,H]);else frame(decks[deck.value].box);}
-function select(id,center){const p=rooms.find(r=>r.id===Number(id));if(!p)return;selected=p.id;pick.value=p.id;deck.value=p.deck;info.replaceChildren();const h=document.createElement('h4');h.textContent=p.id<=29?'Pokój '+p.id:p.type;const a=document.createElement('p');a.textContent=decks[p.deck].name;const b=document.createElement('p');b.textContent=p.type;if(p.id<=29)info.append(h,a,b);else info.append(h,a);document.querySelectorAll('[data-room]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.room)===p.id)));if(center){scale=Math.max(fit(),.85);x=v.clientWidth/2-p.x*scale;y=v.clientHeight/2-p.y*scale;draw();}}
-rooms.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=(p.id<=29?p.id+' - ':'')+p.type+' ('+decks[p.deck].name+')';pick.append(o);for(const parent of ['ship-pins','ship-room-list']){const b=document.createElement('button');b.type='button';b.textContent=p.id<=29?p.id:(parent==='ship-pins'?(p.id===55?'▤':'•'):p.type);b.dataset.room=p.id;b.setAttribute('aria-label',(p.id<=29?'Pokój '+p.id+' - ':'')+p.type);b.setAttribute('aria-pressed','false');b.title=(p.id<=29?'Pokój '+p.id+' - ':'')+p.type;if(parent==='ship-pins'){b.className='ship-pin'+(p.id>29?' ship-special-pin':'');b.style.left=p.x+'px';b.style.top=p.y+'px';if(p.id>29){const label=document.createElement('span');label.className='ship-pin-label';label.textContent=p.type;b.append(label);}}else if(p.id>29){b.classList.add('ship-special-list');}b.addEventListener('click',()=>select(p.id,parent==='ship-room-list'));document.getElementById(parent).append(b);}});
-pick.addEventListener('change',()=>select(pick.value,true));deck.addEventListener('change',showDeck);
+function select(id){const p=rooms.find(r=>r.id===Number(id));if(!p)return;selected=p.id;deck.value=p.deck;info.textContent=(p.id<=29?'Pokój '+p.id+' - ':'')+p.type+' | '+decks[p.deck].name;document.querySelectorAll('[data-room]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.room)===p.id)));}
+rooms.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.id<=29?p.id:(p.id===55?'▤':'•');b.dataset.room=p.id;b.setAttribute('aria-label',(p.id<=29?'Pokój '+p.id+' - ':'')+p.type);b.setAttribute('aria-pressed','false');b.title=(p.id<=29?'Pokój '+p.id+' - ':'')+p.type;b.className='ship-pin'+(p.id>29?' ship-special-pin':'');b.style.left=p.x+'px';b.style.top=p.y+'px';if(p.id>29){const label=document.createElement('span');label.className='ship-pin-label';label.textContent=p.type;b.append(label);}b.addEventListener('click',()=>select(p.id));document.getElementById('ship-pins').append(b);});
+deck.addEventListener('change',showDeck);
 document.getElementById('ship-plus').onclick=()=>zoom(scale*1.35);document.getElementById('ship-minus').onclick=()=>zoom(scale/1.35);document.getElementById('ship-reset').onclick=()=>{deck.value='all';showDeck();};slider.oninput=()=>zoom(Number(slider.value));
 v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();zoom(scale*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top);},{passive:false});v.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;const r=v.getBoundingClientRect();zoom(scale*(e.shiftKey?.5:2),e.clientX-r.left,e.clientY-r.top);});
 v.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:x,oy:y};moved=false;if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
