@@ -473,3 +473,6 @@ main.spells-page{width:calc(100% - 28px);min-width:0}
  .spell-details .spell-table{font-size:14px}
  .spell-details .spell-table th,.spell-details .spell-table td{padding:8px 6px}
 }
+
+/* Shared heading accent. */
+.spell-details h2{position:relative;padding-bottom:8px}.spell-details h2::after{content:"";position:absolute;left:0;bottom:-9px;width:clamp(90px,18%,180px);height:6px;background:#9d73c4;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,6px 100%)}
