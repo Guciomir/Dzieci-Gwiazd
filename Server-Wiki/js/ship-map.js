@@ -40,7 +40,7 @@ add(55,'promenade',1138,1230,'Tablica ogłoszeń');
 let scale=1,x=0,y=0,selected=null,drag=null,moved=false;
 const pointers=new Map();let pinch=null;
 const fit=()=>Math.min(v.clientWidth/W,v.clientHeight/H);
-function draw(){scale=Math.max(fit(),Math.min(3,scale));x=W*scale<v.clientWidth?(v.clientWidth-W*scale)/2:Math.max(v.clientWidth-W*scale,Math.min(0,x));y=H*scale<v.clientHeight?(v.clientHeight-H*scale)/2:Math.max(v.clientHeight-H*scale,Math.min(0,y));layer.style.transform=`translate(${x}px,${y}px) scale(${scale})`;layer.style.setProperty('--ship-pin-scale',1/scale);document.getElementById('ship-level').textContent=Math.round(scale*100)+'%';}
+function draw(){scale=Math.max(fit(),Math.min(3,scale));x=W*scale<v.clientWidth?(v.clientWidth-W*scale)/2:Math.max(v.clientWidth-W*scale,Math.min(0,x));y=H*scale<v.clientHeight?(v.clientHeight-H*scale)/2:Math.max(v.clientHeight-H*scale,Math.min(0,y));layer.style.transform=`translate(${x}px,${y}px) scale(${scale})`;layer.style.setProperty('--ship-pin-scale',1/scale);}
 function zoom(next,cx=v.clientWidth/2,cy=v.clientHeight/2){next=Math.max(fit(),Math.min(3,next));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;draw();}
 function frame(box){const [bx,by,bw,bh]=box;scale=Math.min(v.clientWidth/bw,v.clientHeight/bh)*.94;x=v.clientWidth/2-(bx+bw/2)*scale;y=v.clientHeight/2-(by+bh/2)*scale;draw();}
 function showDeck(){if(deck.value==='all')frame([0,0,W,H]);else frame(decks[deck.value].box);}
